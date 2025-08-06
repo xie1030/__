@@ -1,0 +1,18 @@
+```python
+def play():
+    while(True):
+        a_player=input("請輸入:剪刀/石頭/布（或輸入 q 離開）")
+        try:
+            if not a_player=="剪刀" or not a_player=="石頭":
+                if not a_player=="布"or not a_player=="q":
+                    raise ValueError
+            else:
+                break
+        except ValueError:
+            print("格式錯誤，請輸入正確選項")
+        except Exception as e:
+            print(f"{e}請重新輸入")
+
+    print(f"你出{a_player}")
+play()
+```
