@@ -1,18 +1,46 @@
-```python
-def play():
-    while(True):
-        a_player=input("請輸入:剪刀/石頭/布（或輸入 q 離開）")
-        try:
-            if not a_player=="剪刀" or not a_player=="石頭":
-                if not a_player=="布"or not a_player=="q":
-                    raise ValueError
-            else:
-                break
-        except ValueError:
-            print("格式錯誤，請輸入正確選項")
-        except Exception as e:
-            print(f"{e}請重新輸入")
+import random
 
-    print(f"你出{a_player}")
-play()
-```
+# 選項列表
+choices = ["剪刀", "石頭", "布"]
+
+# 戰績
+win = 0
+lose = 0
+draw = 0
+
+while True:
+    try:
+        a_player = input("請輸入 剪刀、石頭、布，或輸入 q 結束遊戲：")
+
+        if a_player == "q":
+            print("遊戲結束")
+            print(f"最終戰績：{win} 勝, {lose} 敗, {draw} 平手")
+            break
+
+        if a_player not in choices:
+            raise ValueError("輸入內容有誤")
+
+        a_com = random.choice(choices)
+
+        print(f"你出 {a_player}")
+        print(f"電腦出 {a_com}")
+
+        # 判斷勝負
+        if a_player == a_com:
+            print("平手")
+            draw += 1
+        elif (
+            (a_player == "剪刀" and a_com == "布") or
+            (a_player == "石頭" and a_com == "剪刀") or
+            (a_player == "布" and a_com == "石頭")
+        ):
+            print("你贏了")
+            win += 1
+        else:
+            print("你輸了")
+            lose += 1
+
+        print(f"目前戰績：{win} 勝, {lose} 敗, {draw} 平手\n")
+
+    except Exception as e:
+        print(f"{e}，請重新輸入")
